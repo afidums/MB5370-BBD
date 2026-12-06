@@ -23,3 +23,63 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Metabolic pathways inferred from the Prokka annotations with MinPath. Commands for this step were run in `minpath/`.
+
+```{bash}
+#Step 8 - Inferringg Metabolic Pathways
+
+#making sure to work at the correct directory 
+cd ~/bbd-metagenome/minpath
+
+#inputs for minpath will be made for each bin in prokka (each .tsv file) - first testing by looking for a single tsv file 
+head ../prokka/metabat.5/metabat.5.tsv
+#making sure we have the tsv to minpath to
+#hypothetical proteins are ones with missing annotations - the rest are gene names 
+
+#transforming the data using awk because we only want unique ID (column 1) and EC number (column 2)
+head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '{print $1,$5}' #the -F '\t' portion tells the code that our input tab is seperated - we want to filter output to only include lines with EC number 
+head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{print $1,$5}'
+
+#removing header line to make sure output tab is seperated 
+head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+
+#changing head to cat to include all genes instead of just first 10 lines 
+cat ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+
+#now put the output into a file that can be used as in input for minpath 
+cat ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus' > metabat.5.ec
+
+#running the minpath 
+minpath -ec metabat.5.ec -report metabat.5.ec.report -details metabat.5.ec.details
+
+#looking at the top few lines of output 
+head metabat.5.ec.report 
+#PWY-### which the pathway identifier in the metacyc database
+#naive 1 tells us that at least one gene from this pathway was found. calling it a pathway whenever one of its genes are found is called "naive" approach
+#minpath 1 tells us that minpath kept this pathway in its minimal set of pathways. If, minpath 0 - that means that genes are explaned by better pathways (meaning weak evidence)
+#fam0 tells us the number of gene families involved in this pathway - fam0 4 would mean 4 families 
+#fam-found tells us the number of found gene families, fam-found 2 means 2 gene families were found 
+#name - is the name of the pathway 
+
+#the code prepares minpath inputs for all the bins 
+while read bin;do 
+  cat ../prokka/$bin/${bin}.tsv | awk -F '\t' '$5{printf("%s\t%s\n", $1,$5)}' | grep -v '^locus' > ${bin}.ec 
+done < ../checkm/bbd_topbins.txt
+
+#now running minpath on every bin vs just 1 before 
+while read bin;do 
+  minpath -ec ${bin}.ec -report ${bin}.ec.report -details ${bin}.ec.details
+done < ../checkm/bbd_topbins.txt
+
+#only looking at 2 pathways due to the amount of info given by minpath - first - photosynthesis light reaction (metacyc code - PWY-101) - this includes Photosystem I and Photosystem II
+
+#searching for only the pathways PWY-101 
+grep 'PWY-101' *.ec.report #only graps PWY-101 
+#Question 4.1 - 3 bins contain at least 1 gene from this pathway. metabat.26 is the only one with a complete pathway. fam0 says there are 4 gene families involved in the pathway and fam-found is telling us that 4 gene families were found in the pathway. Only for bin metabat.26 does minpath keep the pathway (as minpath 1). 
+
+#Mine is from metabat.26 because I used the shared results so I do not need to change the code here. Cross referencing to gtdbtk output 
+grep 'metabat.26' ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+#
+
+```
+
