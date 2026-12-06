@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Taxonomy"
-author: "Your Name"
+author: "Ashfaque Uddin"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,35 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
+
+```{bash}
+#setting working directory 
+cd ~/bbd-metagenome/gtdbtk 
+#the gtdbtk folder is where we will put the top 5 bins from step 5. 
+
+#building a loop 
+while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt #echo$bin prints the name of the bin
+#name the bin for the fasta file
+#then ending the file extension with .fa 
+while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+
+#the actual copying bin code 
+while read bin;do cp "../metabat/bins_bbd/${bin}.fa" genomes;done < ../checkm/bbd_topbins.txt
+
+#listing the genomes to seeing the files were correctly copied 
+ls genomes #should list the genomes with .fa at the end 
+
+#creating a shell document to run the classification workflow - named run_gtdbtk.sh
+
+#submitting the job 
+sbatch run_gtdbtk.sh
+
+#checking the summary of the classifications 
+ls -l out/gtdbtk.bac120.summary.tsv
+
+#
+
+
+
+
+```
