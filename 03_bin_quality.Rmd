@@ -23,3 +23,39 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Completeness and contamination of each bin, estimated with CheckM, and selection of the most complete bins for further analysis. Commands for this step were run in `checkm/`.
+
+```{r}
+#Using linked Data 
+#cd ~/bbd-metagenome/flye
+#ln -s /pvol/data/mg/bbd/flye/bbd .
+
+#cd ../metabat
+#ln -s /pvol/data/mg/bbd/metabat/bins_bbd .
+
+#cd ../checkm
+#cp /pvol/data/mg/bbd/checkm/checkm_results_bbd.txt .
+
+#cd ..
+
+#Changing working directory to checkm
+  #cd ~/bbd-metagenome/checkm
+
+#viewing results from checkm analysis 
+  #head checkm_results_bbd.txt 
+
+#viewing more results by telling command to show more lines 
+  #head -n 20 checkm_results_bbd.txt 
+
+#extracting bin IDs with only completeness greater than 15% - where the 13th column has values greater than 15 
+  #cat checkm_results_bbd.txt | awk '$13>15'
+
+#extracting just bin ID
+  #cat checkm_results_bbd.txt | awk '$13>15{print $1}'
+
+#Sending the output into a file 
+  #cat checkm_results_bbd.txt | awk '$13>15{print $1}' > bbd_topbins.txt
+
+#moving to taxonomic classification in 04_taxonomy.Rmd
+```
+
+
