@@ -23,3 +23,32 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Gene prediction and annotation of the most complete bins with Prokka. Commands for this step were run in `prokka/`.
+
+```{bash}
+#Step 7. Find and Annotate genes with prokka 
+#we are trying to identify genes within the bbd taxa 
+
+#first changing working directory 
+cd ~/bbd-metagenome/prokka
+
+#test running prokka with a single bin 
+cat ../checkm/bbd_topbins.txt #this lists out the bin to pick one 
+#picking metabat.5 as our bin
+bin=metabat.5
+prokka --cpus 2 --outdir $bin --prefix $bin  ../metabat/bins_bbd/${bin}.fa #--cpus 2 limits prokka to only use 2 cpus 
+
+#to see if the finished file was produced and listing the contents 
+ls metabat.5
+#it is present and the correct files are in there 
+#metabat.5.tsv is the most important one as it is a separate file with each gene and its inferred name and functional info
+
+#creating a new shell file run_prokka.sh to run prokka on all the metagenomes vs the 1 bin we did above 
+sbatch run_prokka.sh
+
+#while this completes, moving onto step 8 on 06_metabolic_pathways.Rmd
+
+
+
+
+
+```
