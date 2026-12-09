@@ -51,6 +51,8 @@ ls -l out/gtdbtk.bac120.summary.tsv
 
 #
 
+#Moving to Step 7. Finding and annotating genes with prokka 
+
 
 
 
