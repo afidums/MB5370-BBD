@@ -3,7 +3,7 @@ title: "ProcessLog"
 output: html_document
 ---
 
-```{bash}
+```{bash, eval = FALSE}
 #Step 2. Assembly 
 ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz . #symbolic link to the data 
 
@@ -20,6 +20,30 @@ echo "Finished flye bbd in $(pwd) at $(date)"
 
 #Run the file to make your fasta file 
 sbatch run_flye_bbd.sh
+
+#to calculate results from assembly
+awk 'NR>1 {print $2}' assembly_info.txt | sort -nr | awk '
+{
+    lengths[NR]=$1
+    total+=$1
+    if (NR==1) largest=$1
+}
+END {
+    target=total/2
+    cumulative=0
+    for (i=1; i<=NR; i++) {
+        cumulative+=lengths[i]
+        if (cumulative>=target) {
+           n50=lengths[i]
+            break
+        }
+    }
+    printf "Number of contigs: %d\n", NR
+    printf "Total assembly length: %.0f bp\n", total
+    printf "Largest contig: %.0f bp\n", largest
+    printf "Mean contig length: %.1f bp\n", total/NR
+    printf "N50: %.0f bp\n", n50
+}'
 
 #Step 3. Bin 
 #Running metabat 
@@ -104,7 +128,5 @@ done < ../checkm/bbd_topbins.txt
 grep 'PWY-101' metabat.10.ec.report #only graps PWY-101 - everything was recorded in metabat.10.ec.report
 
 grep 'PWY-5360' metabat.10.ec.report #grabbing only our wanted pathway of   superpathway of tetrathionate reduction (PWY-5360)
-
-
 
 ```
