@@ -48,7 +48,18 @@ sbatch run_prokka.sh
 #while this completes, moving onto step 8 on 06_metabolic_pathways.Rmd
 
 
-
-
+#getting total genes identified by prokka and were assigned by EC number 
+awk -F '\t' '
+FNR > 1 && $2 == "CDS" {
+    genes++
+    if ($5 != "") ec++
+}
+END {
+    print "Total predicted genes:", genes
+    print "Genes with EC numbers:", ec
+}' prokka/*/*.tsv
+#result
+#Total predicted genes: 18478
+#Genes with EC numbers: 4848
 
 ```

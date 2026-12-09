@@ -83,7 +83,7 @@ grep 'metabat.26' ../gtdbtk/out/gtdbtk.bac120.summary.tsv
 
 #filtering only our wanted pathway
 grep 'PWY-5360' metabat.10.ec.report #grabbing only our wanted pathway 
-#4.2 Questions - Only 2 bins contain the pathway PWY-5360. These bins belong to the Enterobacterales order and they do belong in the same family. The evidence that these bins really have this pathway is really weak, fam-found is only 1 of 3 fam0 and the minpath is 0. 
+#4.2 Questions - Only 2 bins contain the pathway PWY-5360. These bins belong to the Campyphylobacterales. Metabat.40 belongs to the family Arcobacteraceae and metabat.62 belongs to sulfurospirillaceae. The evidence that these bins really have this pathway is really weak, fam-found is only 1 of 3 fam0 and the minpath is 0. 
 
 ```
 

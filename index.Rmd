@@ -67,6 +67,7 @@ If you add a step file, add a heading and a child chunk for it below.
 ```
 
 #Results 
+The longest contig was contig_328 has I took the data from the shared data and it consisted of 4.71 Mb. The total number of contigs were 7961. The assembly had a N50 value of 13.16 kb, which means that 50% of total assembled sequences was contained within contigs of at least a length of 13.16 kb. This is a very small length of contigs comparebly as the total length of the metagenomic assembly was 67.20 Mb. Contig_328 is from the taxonomic group Bacteroidota. metabat.26 is a cyanobacteria. Campylobacterota was represented by the greatest number of bins - 4. Total predicted genes by prokka is 18478 and total genes with EC numbers is 4848. 
 
 #Discussion
 
