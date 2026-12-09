@@ -25,7 +25,41 @@ bash chunk. R chunks run from the top of the repository.
 Assembly of the BBD nanopore reads with Flye. Commands for this step were run in `flye/`.
 
 ```{r}
+#setting work directory
+  #cd ~/bbd-metagenome/flye
+  #ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz.
 
+#printing the fasta info file to find contigs from shared info 
+#head bbd/assembly_info.txt
 
+#to calculate results
+#awk 'NR>1 {print $2}' assembly_info.txt | sort -nr | awk '
+#{
+#    lengths[NR]=$1
+#    total+=$1
+#    if (NR==1) largest=$1
+#}
+#END {
+#    target=total/2
+#    cumulative=0
+#    for (i=1; i<=NR; i++) {
+#        cumulative+=lengths[i]
+#        if (cumulative>=target) {
+#           n50=lengths[i]
+#            break
+#        }
+#    }
+#    printf "Number of contigs: %d\n", NR
+#    printf "Total assembly length: %.0f bp\n", total
+ #   printf "Largest contig: %.0f bp\n", largest
+ #   printf "Mean contig length: %.1f bp\n", total/NR
+ #   printf "N50: %.0f bp\n", n50
+#}'
+#results being
+#Number of contigs: 7961
+#Total assembly length: 67202898 bp
+#Largest contig: 4706702 bp
+#Mean contig length: 8441.5 bp
+#N50: 13163 bp
 ```
 
