@@ -125,8 +125,8 @@ while read bin;do
 done < ../checkm/bbd_topbins.txt
 
 #searching for only the pathways PWY-101 
-grep 'PWY-101' *.10.ec.report #only graps PWY-101 - everything was recorded in metabat.10.ec.report
+grep -H 'PWY-101' *.ec.report #only graps PWY-101 - everything was recorded in metabat.10.ec.report
 
-grep 'PWY-5360' *.10.ec.report #grabbing only our wanted pathway of   superpathway of tetrathionate reduction (PWY-5360)
+grep -H 'PWY-5360' *.ec.report #grabbing only our wanted pathway of   superpathway of tetrathionate reduction (PWY-5360)
 
 ```
