@@ -1,6 +1,6 @@
 ---
 title: "The Metagenome of Black Band Disease"
-author: "Your Name"
+author: "Ashfaque Uddin"
 date: "`r Sys.Date()`"
 output:
   html_document:
@@ -28,6 +28,13 @@ fix any errors there.
 
 If you add a step file, add a heading and a child chunk for it below.
 -->
+
+#Background
+  Black band disease (BBD) is a cyanobacterial-dominated microbial mat that can kill underlying coral tissue (Hung et al., 2026). Corals are important for building reefs and are already at risk (Yan and Dulvy, 2026). We need a better understanding of BBD so that we can stop further harm upon corals before too many issues compound on each other. 
+  
+  BBD has cyanobacteria that performs photosynthesis during the day. They also have deltaproteobacteria which reduces sulphates into sulphides creating toxic conditions for the coral they are around.  The mat is mostly cyanobacteria but it also conists of Proteobacteria- and Bacteroida-related taxa. Arcobacteraceae - sulphide oxidating bacteria - is positively correlated with BBD migration rate. This mat consists of different taxa of bacteria that all work together that result in the production of toxic environments for corals. 
+  
+  Having a better understanding of the BBD meta genome assembly would help us better understand how we could stop the mat. If the mat relies on a specific species to reduce sulphide to survive - if we could find a way to turn that gene off then we could help reduce the effects of BBD. 
 
 # Assembly
 
@@ -58,3 +65,11 @@ If you add a step file, add a heading and a child chunk for it below.
 
 ```{r, child = "06_metabolic_pathways.Rmd"}
 ```
+
+#Results 
+
+#Discussion
+
+# Citation 
+Hung, J. Y., I. Cooke, Y. Sato, D. J. Miller, and D. G. Bourne. 2026. “ Microbial Metabolism and Disease Virulence Changes Across Day and Night in Coral Black Band Disease Lesions.” Environmental Microbiology 28, no. 2: e70219. https://doi.org/10.1111/1462-2920.70219.
+Yan, H. F., & Dulvy, N. K. (2026). Accelerating extinction risk for reef-building corals. Nature, 660, 345–346. https://doi.org/10.1038/d41586-026-03618-7
