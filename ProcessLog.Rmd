@@ -1,0 +1,110 @@
+---
+title: "ProcessLog"
+output: html_document
+---
+
+```{bash}
+#Step 2. Assembly 
+ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz . #symbolic link to the data 
+
+#create a shell script named - run_flye_bdd.sh
+#!/bin/bash
+#SBATCH --time=720
+#SBATCH --cpus-per-task=12 --mem=20gb
+
+echo "Starting flye bbd in $(pwd) at $(date)"
+
+flye --nano-hq bbd_0.1.fastq.gz --threads 12 --out-dir bbd --meta
+
+echo "Finished flye bbd in $(pwd) at $(date)"
+
+#Run the file to make your fasta file 
+sbatch run_flye_bbd.sh
+
+#Step 3. Bin 
+#Running metabat 
+metabat2 -i assembly_bbd_ordered.fasta -a depths_bbd.txt --cvExt -o bins_bbd/metabat --seed 5
+
+#Step 4. Check Quality bin with checkm
+#create a shell script - run_checkm_bbd.sh
+#!/bin/bash
+#SBATCH --time=60
+#SBATCH --cpus-per-task=6 --mem=40gb
+
+echo "Starting checkm in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias checkm='apptainer run -B /pvol/:/pvol /pvol/data/sif/checkm.sif checkm'
+
+checkm lineage_wf bins_bbd out -t 6 -x fa -f checkm_results_bbd.txt
+
+echo "Finished checkm in $(pwd) at $(date)"
+
+#run the shell script 
+sbatch run_checkm_bbd.sh
+
+#Step 6. Perform Taxonomic classification with gtdbk
+#creating a loop
+while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt
+while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+while read bin;do cp "../metabat/bins_bbd/${bin}.fa" genomes;done < ../checkm/bbd_topbins.txt #copying
+
+#creating a shell script - run_gtdbk_bbd.sh
+#!/bin/bash
+#SBATCH --time=120
+#SBATCH --cpus-per-task=2 --mem=56gb
+
+echo "Starting gtdbtk in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias gtdbtk='apptainer run -B /pvol:/pvol,/pvol/data/mg/gtdbtkdata/release207_v2/:/refdata /pvol/data/sif/gtdbtk.sif'
+
+gtdbtk classify_wf -x fa --cpus 2 --genome_dir genomes --out_dir out --skip_ani_screen
+
+echo "Finished gtdbtk in $(pwd) at $(date)"
+
+#run the shell script 
+sbatch run_gtdbtk.sh
+
+#copying summary to respository
+cp out/gtdbtk.bac120.summary.tsv .
+
+#Step 7. Find and annotate genes with prokka 
+#creating a shell script - run_prokka_bbd.sh
+#!/bin/bash
+#SBATCH --time=90
+#SBATCH --cpus-per-task=2 --mem=2gb
+
+echo "Starting prokka in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias prokka='apptainer run -B /pvol/:/pvol /pvol/data/sif/prokka.sif prokka'
+
+while read bin;do 
+  prokka --cpus 2 --outdir $bin --prefix $bin "../metabat/bins_bbd/${bin}.fa";
+done < ../checkm/bbd_topbins.txt
+
+echo "Finished prokka in $(pwd) at $(date)"
+
+#running the shells script 
+sbatch run_prokka.sh
+
+#Step 8. Inferring Metabolic Pathways 
+#the code prepares minpath inputs for all the bins 
+while read bin;do 
+  cat ../prokka/$bin/${bin}.tsv | awk -F '\t' '$5{printf("%s\t%s\n", $1,$5)}' | grep -v '^locus' > ${bin}.ec 
+done < ../checkm/bbd_topbins.txt
+
+#now running minpath on every bin 
+while read bin;do 
+  minpath -ec ${bin}.ec -report ${bin}.ec.report -details ${bin}.ec.details
+done < ../checkm/bbd_topbins.txt
+
+#searching for only the pathways PWY-101 
+grep 'PWY-101' metabat.10.ec.report #only graps PWY-101 - everything was recorded in metabat.10.ec.report
+
+grep 'PWY-5360' metabat.10.ec.report #grabbing only our wanted pathway of   superpathway of tetrathionate reduction (PWY-5360)
+
+
+
+```
