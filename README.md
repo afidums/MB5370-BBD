@@ -1,10 +1,6 @@
 # The Metagenome of Black Band Disease
 
-<!--
-This README is the front page of your repository on GitHub. Replace this
-template text with your own introduction. A few sentences is enough: what
-the data are, what you did with them and what you found.
--->
+- Black Band Disease is a microbial mat that kills underlying coral tissue (Hung et al., 2026). We looked to see what genes were prominent in the bacterial community of the disease. We found that the gene for photosynthesis was prominent as the results showed that there are 4 gene families related to photosynthesis and all 4 were found in metabat.10. These results are supported by Hung et al., 2026 where increased solar radiation fuels the cyanobacteria's photosynthesis. None of the bins are likely to be contributing to the sulfate reduction as minpath for the gene is all 0. Further background, results and discussion can be found in the Index.Rmd file. 
 
 Assembly, binning and functional analysis of a nanopore metagenome from black band disease (BBD) on the coral *Acropora hyacinthus*, done for [Workshop 4](https://mb5370.bioinformatics.guide/workshop4.html) of the MB5370 Marine Genomics module.
 
@@ -53,3 +49,6 @@ Notes on working in this repository (you can delete this once you've read it):
   folder. Reads, assemblies and bins are far too big for git. Never use
   git add -f to get around this.
 -->
+
+## Citations 
+Hung, J. Y., I. Cooke, Y. Sato, D. J. Miller, and D. G. Bourne. 2026. “ Microbial Metabolism and Disease Virulence Changes Across Day and Night in Coral Black Band Disease Lesions.” Environmental Microbiology 28, no. 2: e70219. https://doi.org/10.1111/1462-2920.70219.
